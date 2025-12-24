@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify Tamil UI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#121212;
+    color:white;
+}
+
+/* LAYOUT */
+.app{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    background:#000000;
+    padding:20px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#1db954;
+    margin-bottom:30px;
+}
+
+.menu a{
+    display:block;
+    color:#b3b3b3;
+    text-decoration:none;
+    margin-bottom:15px;
+}
+
+.menu a:hover{
+    color:white;
+}
+
+/* MAIN */
+.main{
+    padding:20px;
+    overflow-y:auto;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.topbar button{
+    background:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* PLAYLIST GRID */
+.playlists{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
+    gap: 20px;
+}
+
+
+.card{
+    background:#181818;
+    padding:15px;
+    border-radius:10px;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    background:#282828;
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:12px;
+}
+
+.card h4{
+    font-size:16px;
+}
+
+.card p{
+    font-size:13px;
+    opacity:0.7;
+}
+
+/* PLAYER BAR */
+.player{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:90px;
+    background:#181818;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
+
+/* SONG INFO */
+.song{
+    display:flex;
+    align-items:center;
+}
+
+.song img{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:5px;
+    margin-right:10px;
+}
+
+.song small{
+    opacity:0.7;
+}
+
+/* CONTROLS */
+.controls{
+    text-align:center;
+}
+
+.controls div{
+    font-size:22px;
+    cursor:pointer;
+    margin:0 10px;
+    display:inline-block;
+}
+
+.progress{
+    width:300px;
+    height:5px;
+    background:#333;
+    border-radius:10px;
+    margin-top:5px;
+}
+
+.progress span{
+    display:block;
+    width:55%;
+    height:100%;
+    background:white;
+}
+
+/* OPTIONS */
+.options{
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">🎵 Spotify Tamil</div>
+        <div class="menu">
+            <a href="#">🏠 Home</a>
+            <a href="#">🔍 Search</a>
+            <a href="#">📁 Library</a>
+            <a href="#">❤️ Liked Songs</a>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Music Hits 🔥</h2>
+            <button>Upgrade</button>
+        </div>
+
+        <div class="playlists">
+
+            <div class="card">
+                <img src="download.jpeg">
+                <h4>Arabic Kuthu</h4>
+                <p>Anirudh Ravichander</p>
+            </div>
+
+            <div class="card">
+                <img src="master.jpeg">
+                <h4>Kutty Story</h4>
+                <p>Anirudh Ravichander</p>
+            </div>
+
+            <div class="card">
+                <img src="jailer.jpeg">
+                <h4>Hukum</h4>
+                <p>Anirudh Ravichander</p>
+            </div>
+
+            <div class="card">
+                <img src="leo.jpeg">
+                <h4>Badass</h4>
+                <p>Anirudh Ravichander</p>
+            </div>
+            <div class="card">
+                <img src="kacheri.jpeg">
+                <h4>Thalapathy kacheri</h4>
+                <p>Anirudh Ravichander</p>
+            </div>
+            <div class="card">
+                <img src="dabzee.jpg.jpg">
+                <h4>MANKA</h4>
+                <p>DABZEE</p>
+            </div>
+            <div class="card">
+                <img src="thalli.jpeg">
+                <h4>Thalli pogathey</h4>
+                <p>Sid sriram</p>
+            </div>
+
+ <div class="card">
+                <img src="mesaya murruku.jpeg">
+                <h4>Meesaya Muruku</h4>
+                <p>Hip Hop Tamizha</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PLAYER -->
+<div class="player">
+
+    <div class="song">
+        <img src="jailer.jpeg">
+        <div>
+            <strong>Hukum</strong><br>
+            <small>Anirudh Ravichander</small>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div>⏮</div>
+        <div>▶</div>
+        <div>⏭</div>
+        <div class="progress">
+            <span></span>
+        </div>
+    </div>
+
+    <div class="options">
+        🔊 🔁 🔀
+    </div>
+
+</div>
+
+</body>
+</html>
